@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["message", "status"],
+  "properties": {
+    "message": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://.*\\.(jpg|jpeg|png|webp)$"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success"]
+    }
+  },
+  "additionalProperties": false
+}

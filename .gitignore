@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+*.iml
+.DS_Store
+api-tests/target/
+performance-jmeter/results/*.jtl
+performance-jmeter/reports/dashboard/
