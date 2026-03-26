@@ -4,6 +4,7 @@ import com.agi.api.client.DogApiClient;
 import com.agi.api.config.ConfigurationManager;
 import org.junit.jupiter.api.BeforeEach;
 
+
 public abstract class BaseApiTest {
 
     protected DogApiClient dogApiClient;
