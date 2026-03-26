@@ -2,40 +2,34 @@ name: API Tests CI
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
+    env:
+      BASE_URL: https://dog.ceo/api
+      VALID_BREED: hound
+      INVALID_BREED: breed-that-does-not-exist
+
     steps:
-      - name: Checkout do código
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Configurar Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: temurin
+          java-version: 17
 
-      - name: Cache do Maven
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2
-          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            maven-${{ runner.os }}
-
-      - name: Rodar testes
+      - name: Run tests
+        working-directory: api-tests
         run: mvn clean test
 
-      - name: Gerar relatório (opcional)
-        run: mvn surefire-report:report
-
-      - name: Upload do relatório
+      - name: Upload reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-report
-          path: target/site
+          path: api-tests/target
