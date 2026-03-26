@@ -1,35 +1,48 @@
-name: API Tests CI
 
-on:
-  push:
-  pull_request:
+  name: API Tests CI
 
-jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  on:
+    push:
+    pull_request:
 
-    env:
-      BASE_URL: https://dog.ceo/api
-      VALID_BREED: hound
-      INVALID_BREED: breed-that-does-not-exist
+  jobs:
+    build-and-test:
+      runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      env:
+        BASE_URL: https://dog.ceo/api
+        VALID_BREED: hound
+        INVALID_BREED: breed-that-does-not-exist
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
 
-      - name: Run tests
-        working-directory: api-tests
-        run: mvn clean test
+        - name: Setup Java
+          uses: actions/setup-java@v4
+          with:
+            distribution: temurin
+            java-version: 17
 
-      - name: Upload reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-report
-          path: api-tests/target
+        - name: Run tests
+          working-directory: api-tests
+          run: mvn clean test
+
+        - name: Generate HTML Report (Surefire)
+          working-directory: api-tests
+          run: mvn surefire-report:report
+
+        - name: Upload HTML Report
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: test-report-html
+            path: api-tests/target/site
+
+        - name: Upload Raw Results (debug opcional)
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: test-report-raw
+            path: api-tests/target/surefire-reports
+
